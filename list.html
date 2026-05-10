@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+</head>
+<body>
+
+<h2>Registered Students</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+    </tr>
+
+    <tbody id="table"></tbody>
+</table>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let table = document.getElementById("table");
+
+students.forEach(function(s){
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = s.name;
+    row.insertCell(1).innerHTML = s.email;
+    row.insertCell(2).innerHTML = s.course;
+});
+</script>
+
+</body>
+</html>
